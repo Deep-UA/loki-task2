@@ -13,12 +13,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Generate a token
-      id: generate-token
-      uses: actions/create-github-app-token@v2
-      with:
-        app-id: ${{ secrets.APP_ID }}
-        private-key: ${{ secrets.APP_PRIVATE_KEY }}
     - uses: actions/checkout@v6
     - name: Build and start containers for a services
       run: docker compose up -d
@@ -30,8 +24,3 @@ jobs:
         LANGUAGE: en-US
       with:
         working-directory: ./.github/tests
-    - name: Final Step
-      env:
-        GH_TOKEN: ${{ steps.generate-token.outputs.token }}
-      run: |
-        gh repo edit $GITHUB_REPOSITORY --visibility private --accept-visibility-change-consequences
